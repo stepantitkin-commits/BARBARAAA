@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Варвара — С днём рождения</title>
+  <style>
+    :root { --heart:#e1061a; --text:#ffffff; }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      background:#0b0b0f;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      overflow:hidden;
+    }
+
+    /* Background heart */
+    .bg{
+      position:fixed;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      pointer-events:none;
+    }
+
+    .heart{
+      width: 360px;
+      height: 360px;
+      position: relative;
+      transform: rotate(-45deg);
+      animation: pulse 1.15s ease-in-out infinite;
+      opacity: 0.85;
+      filter: drop-shadow(0 30px 70px rgba(225,6,26,.55));
+    }
+
+    .heart::before,
+    .heart::after{
+      content:"";
+      position:absolute;
+      width: 360px;
+      height: 360px;
+      background: var(--heart);
+      border-radius: 50%;
+    }
+    .heart::before{ top:-180px; left:0; }
+    .heart::after{ top:0; left:180px; }
+
+    .heart-core{
+      position:absolute;
+      width:360px; height:360px;
+      background: var(--heart);
+      left:0; top:0;
+    }
+
+    @keyframes pulse{
+      0%   { transform: rotate(-45deg) scale(1); }
+      20%  { transform: rotate(-45deg) scale(1.08); }
+      40%  { transform: rotate(-45deg) scale(1); }
+      60%  { transform: rotate(-45deg) scale(1.12); }
+      80%  { transform: rotate(-45deg) scale(1.03); }
+      100% { transform: rotate(-45deg) scale(1); }
+    }
+
+    /* Foreground text */
+    .content{
+      position:relative;
+      z-index:2;
+      min-height:100vh;
+      display:flex;
+      align-items:flex-end;
+      justify-content:center;
+      padding-bottom:64px;
+      text-align:center;
+    }
+
+    .card{
+      backdrop-filter: blur(2px);
+      padding: 12px 20px;
+    }
+
+    .name{
+      color:var(--text);
+      font-weight:900;
+      letter-spacing:1px;
+      text-transform:uppercase;
+      font-size: clamp(26px, 5vw, 44px);
+      text-shadow: 0 8px 28px rgba(0,0,0,.45);
+    }
+
+    .subtitle{
+      margin-top:6px;
+      color:rgba(255,255,255,.95);
+      font-weight:600;
+      font-size: clamp(16px, 3.5vw, 26px);
+      text-shadow: 0 6px 22px rgba(0,0,0,.45);
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .heart{ animation:none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg">
+    <div class="heart" aria-hidden="true">
+      <div class="heart-core"></div>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="card">
+      <div class="name">Варвара</div>
+      <div class="subtitle">С днём рождения</div>
+    </div>
+  </div>
+
+</body>
+</html>
